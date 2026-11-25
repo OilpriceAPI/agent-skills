@@ -1,0 +1,25 @@
+{
+  "name": "oilpriceapi",
+  "version": "0.1.0",
+  "description": "OilPriceAPI skills (API usage, energy unit conversion) plus the OilPriceAPI MCP server for source-timestamped oil, gas and fuel prices.",
+  "author": {
+    "name": "OilPriceAPI",
+    "url": "https://www.oilpriceapi.com"
+  },
+  "homepage": "https://docs.oilpriceapi.com",
+  "repository": "https://github.com/OilpriceAPI/agent-skills",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "oil",
+    "energy",
+    "commodities",
+    "prices",
+    "mcp"
+  ],
+  "network": {
+    "hosts": [
+      "api.oilpriceapi.com",
+      "registry.npmjs.org"
+    ]
+  }
+}

@@ -21,6 +21,18 @@ npx skills add OilpriceAPI/agent-skills -s energy-units
 
 For Claude Code, copy the skill directory into `~/.claude/skills/`.
 
+This repository is also a plugin or extension for three agents. Each wrapper reuses
+the same `skills/` folder:
+
+| Agent | Files | Local test |
+| --- | --- | --- |
+| Claude Code | `.claude-plugin/plugin.json`, `.mcp.json` (local `oilpriceapi-mcp`, `opa_` tools) | `claude --plugin-dir .` |
+| Gemini CLI | `gemini-extension.json`, `GEMINI.md` (local `oilpriceapi-mcp`; key via `gemini extensions config oilpriceapi`) | `gemini extensions link .` |
+| Codex / ChatGPT | `.codex-plugin/plugin.json`; `skills/oilpriceapi/agents/openai.yaml` declares the hosted MCP server `https://mcp.oilpriceapi.com/mcp` (`energy_` tools) | add a local marketplace, see the OpenAI plugin docs |
+
+`OILPRICEAPI_KEY` is optional. Without it, the local MCP server uses the keyless demo,
+which is capped at 25 requests per day per IP.
+
 ## Why `energy-units` exists
 
 Several of the most common energy conversions are **not fixed ratios**, and applying a

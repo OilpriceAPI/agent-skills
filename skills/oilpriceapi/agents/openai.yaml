@@ -1,0 +1,10 @@
+# Codex skill metadata. Declares the hosted OilPriceAPI MCP server as this
+# skill's tool dependency. Latest demo-set prices work without an account;
+# other datasets ask the user to connect an OilPriceAPI account (read-only).
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "oilpriceapi"
+      description: "OilPriceAPI hosted MCP server (read-only energy_* tools)"
+      transport: "streamable_http"
+      url: "https://mcp.oilpriceapi.com/mcp"

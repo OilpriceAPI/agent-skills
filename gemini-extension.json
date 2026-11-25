@@ -1,0 +1,20 @@
+{
+  "name": "oilpriceapi",
+  "version": "0.1.0",
+  "description": "OilPriceAPI skills (API usage, energy unit conversion) plus the OilPriceAPI MCP server for source-timestamped oil, gas and fuel prices.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "oilpriceapi": {
+      "command": "npx",
+      "args": ["-y", "oilpriceapi-mcp"]
+    }
+  },
+  "settings": [
+    {
+      "name": "OilPriceAPI key",
+      "description": "Optional. Without a key the MCP server serves a limited keyless demo set. Create a key at https://www.oilpriceapi.com/auth/signup.",
+      "envVar": "OILPRICEAPI_KEY",
+      "sensitive": true
+    }
+  ]
+}
