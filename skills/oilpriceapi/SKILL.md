@@ -74,8 +74,8 @@ All paths below are under `/v1` and appear in the backend OpenAPI.
     `daily_average_price`), `by_source`, `partial` and a few legacy selectors.
     Anything else returns 400 `UNKNOWN_PARAMETERS` listing the allowed names.
     There is no date or currency-conversion parameter on this endpoint.
-  - `by_source` restricts the answer to that source. It does not fall back to
-    another source.
+  - `by_source` asks for one source. Check the returned `source` field on
+    every row rather than assuming the filter was applied.
   - Multi-code requests are capped at 20 codes. By default one invalid code
     fails the request. With `partial=true` (API key required) valid codes are
     returned in `data.prices` and rejected ones in `data.missing` with a reason.
@@ -176,12 +176,16 @@ Prefer MCP when the client already speaks it. Do not mix the two tool sets.
      where client is `claude-code`, `claude-desktop`, `cursor`, `vscode`,
      `cline` or `windsurf`. List tools with `npx -y oilpriceapi-mcp --list-tools`.
 2. **Hosted server `https://mcp.oilpriceapi.com/mcp`** (Streamable HTTP;
-   registry name `io.github.OilpriceAPI/hosted-energy`). Four read-only tools:
-   `energy_get_latest`, `energy_search_catalog`, `energy_marine_fuels`,
-   `energy_futures_curve`. `energy_get_latest` works without an account for
-   the demo set; catalog search, marine fuels and futures curves need a linked
-   OilPriceAPI account. Alerts and watches live
-   only in the npm package.
+   registry name `io.github.OilpriceAPI/hosted-energy`). Nine read-only
+   `energy_*` tools.
+   - Without an account: `energy_get_price`, `energy_compare` and
+     `energy_market_overview`, limited to a small benchmark set.
+   - With a linked OilPriceAPI account (anonymous calls get a 401 sign-in
+     challenge): `energy_get_latest`, `energy_search_catalog`,
+     `energy_history`, `energy_futures_curve`, `energy_marine_fuels`,
+     `energy_drilling`. Access follows the account's plan.
+   - Run `tools/list` against the server for the current set. Alerts and
+     watches live only in the npm package.
 
 Discovery: <https://www.oilpriceapi.com/.well-known/mcp.json> and
 <https://www.oilpriceapi.com/mcp>.
