@@ -5,8 +5,9 @@ Agent skills for working with energy and commodity data. Maintained by
 
 ## Skills
 
-| Skill              | What it does                                                                                                                                                                                     |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Skill | What it does |
+| --- | --- |
+| **`oilpriceapi`** | Use the OilPriceAPI REST API and MCP servers correctly: auth, commodity codes, response shapes, freshness fields, errors, rate limits, SDKs and data rights. |
 | **`energy-units`** | Correct conversion between energy and commodity units — including the volume↔mass conversions that depend on density rather than a fixed ratio. Crude, refined products, natural gas, LNG, coal. |
 
 ## Installing
@@ -14,6 +15,7 @@ Agent skills for working with energy and commodity data. Maintained by
 Most LLM agents support skills. One agent-agnostic method is `npx skills`:
 
 ```bash
+npx skills add OilpriceAPI/agent-skills -s oilpriceapi
 npx skills add OilpriceAPI/agent-skills -s energy-units
 ```
 
@@ -45,8 +47,9 @@ curl https://api.oilpriceapi.com/v1/demo/prices
 ```
 
 Each record carries its own `unit`, `currency` and source timestamp — the three fields
-needed to convert correctly. The full catalogue is 463 series; the free tier is 200
-requests/month with no card required.
+needed to convert correctly. New accounts get a 7-day, 10,000-request trial with no
+card; after that the free allowance is 50 requests per day
+([current limits](https://api.oilpriceapi.com/v1/meta/limits)).
 
 - Docs: <https://docs.oilpriceapi.com>
 - OpenAPI: <https://api.oilpriceapi.com/.well-known/openapi.json>
