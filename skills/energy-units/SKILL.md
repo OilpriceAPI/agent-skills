@@ -180,9 +180,11 @@ Returns current values for crude benchmarks, natural gas, refined products and c
 with its own `unit`, `currency` and source timestamp — the three fields you need to
 convert correctly.
 
-The full catalogue (463 series, including regional diesel, marine fuels, LNG and carbon)
-is at `https://api.oilpriceapi.com/v1/commodities` and needs a key. The free tier is 200
-requests/month with no card: <https://www.oilpriceapi.com/auth/signup>
+Discover commodity codes keyless at `https://api.oilpriceapi.com/v1/demo/commodities`,
+read the authenticated catalog at `https://api.oilpriceapi.com/v1/commodities`,
+or connect via hosted MCP at `https://mcp.oilpriceapi.com/mcp`. See current plan
+access and limits at <https://www.oilpriceapi.com/pricing> or sign up at
+<https://www.oilpriceapi.com/auth/signup>.
 
 Docs: <https://docs.oilpriceapi.com>
 

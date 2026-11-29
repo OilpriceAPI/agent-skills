@@ -1,0 +1,114 @@
+---
+name: oilpriceapi-energy-data
+description: >
+  Fetch verified, source-timestamped energy prices, futures curves, bunker fuel
+  quotes, regional natural gas hubs (including Waha and Dutch TTF), crack/basis
+  spreads, and U.S./global Energy Supply Constraint indices via OilPriceAPI MCP,
+  REST, or SDKs. Use this skill whenever an agent needs live or historical oil,
+  gas, refined product, power, coal, freight, or supply-constraint data instead
+  of guessing or scraping unverified web pages.
+license: CC-BY-4.0
+metadata:
+  - author: OilPriceAPI
+  - email: support@oilpriceapi.com
+  - homepage: https://www.oilpriceapi.com
+  - last-updated: 2026-11-29
+---
+
+# OilPriceAPI Energy Data & Supply Constraints
+
+Use OilPriceAPI for source-timestamped energy prices, curves, spreads, and
+physical supply constraints. Never guess commodity codes, never invent missing
+timestamps, and never treat `null` or unavailable responses as `0`.
+
+## Fastest path: zero-setup access (no API key needed)
+
+### 1. Hosted Streamable HTTP MCP
+
+Connect any MCP-capable client to:
+
+```text
+https://mcp.oilpriceapi.com/mcp
+```
+
+- Keyless tools: `energy_get_price`, `energy_compare`, `energy_market_overview`
+  (six major benchmarks: `BRENT_CRUDE_USD`, `WTI_USD`, `NATURAL_GAS_USD`,
+  `DIESEL_USD`, `GASOLINE_USD`, `HEATING_OIL_USD`) and `energy_search_catalog`
+  (discover codes across crude grades, regional gas hubs like Waha, refined
+  products, coal, power, freight, and metals).
+- Authenticated tools (OAuth / connected account): `energy_get_latest`,
+  `energy_history`, `energy_futures_curve`, `energy_marine_fuels`,
+  `energy_drilling`.
+
+### 2. Local stdio MCP (full read-only surface)
+
+```bash
+npx -y oilpriceapi-mcp --scope read
+```
+
+Set `OILPRICEAPI_KEY` for authenticated datasets; omit it for keyless demo
+benchmarks, product facts, and service status.
+
+### 3. Keyless REST demo endpoints
+
+```bash
+# Latest demo benchmark prices
+curl -fsS https://api.oilpriceapi.com/v1/demo/prices
+
+# Public commodity catalog (discover exact codes before querying)
+curl -fsS https://api.oilpriceapi.com/v1/demo/commodities
+```
+
+## Authenticated REST & SDK patterns
+
+Authenticate with `Authorization: Token YOUR_API_KEY` (also accepts
+`X-API-Key: YOUR_API_KEY`). Check current plan limits and access at
+<https://www.oilpriceapi.com/pricing>.
+
+### Energy Supply Constraints (`/v1/constraints/*`)
+
+- **Monitor catalog (all plans):** `GET /v1/constraints/monitors`
+  - Optional filters: `?region=north_america|europe|global` and
+    `?category=infrastructure|power_grid|waterways_weather|maritime|compliance_positioning`.
+  - Returns source-attributed public-agency monitors (`agency_source`,
+    `update_cadence`, `web_url`, `api_status`, `related_commodity_codes`).
+- **U.S. national seasonal pressure index (beta):** `GET /v1/constraints/us`
+- **PADD 1–5 regional seasonal pressure index (beta):** `GET /v1/constraints/padd/{1..5}`
+
+```python
+from oilpriceapi import OilPriceAPI
+
+with OilPriceAPI() as client:
+    monitors = client.constraints.monitors(region="north_america")
+    us_index = client.constraints.us()
+    padd3 = client.constraints.padd(3)
+```
+
+### Cross-commodity spreads & basis distinction
+
+When calling `GET /v1/spreads/crack` or `GET /v1/spreads/crack/historical`,
+always inspect `benchmark_basis` (`"physical_spot"` vs. `"futures"`) for each
+input leg and preserve `unit` (`USD/bbl`). Do not relabel a futures benchmark
+as a physical spot assessment.
+
+### Strict query parameters & ISO date windows
+
+- Unknown query parameter names return `400` rather than silently returning
+  unfiltered rows. Check OpenAPI at <https://api.oilpriceapi.com/.well-known/openapi.json>
+  before adding query parameters.
+- `/v1/prices` `by_period[from]` and `by_period[to]` accept both epoch seconds
+  and ISO 8601 dates/timestamps.
+
+## Data-integrity & attribution rules
+
+1. **Always preserve `code`, `currency`, `unit`, and source/observation timestamps.**
+   An `updated_at` timestamp is a publication time, not necessarily the market
+   observation time.
+2. **Never fabricate or substitute.** If a commodity, port, or basin returns
+   unavailable or `403`/`404`, report the exact boundary — never substitute a
+   different benchmark or `0`.
+3. **Pair with `energy-units`** when converting barrels↔tonnes (density
+   dependent), short tons↔metric tonnes (10.2% difference), or EUR/MWh↔$/MMBtu.
+4. **Never claim third-party display or redistribution rights.** Attribute
+   OilPriceAPI (<https://www.oilpriceapi.com>) and any agency source reported in
+   the payload.
