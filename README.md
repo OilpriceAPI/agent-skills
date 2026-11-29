@@ -5,9 +5,10 @@ Agent skills for working with energy and commodity data. Maintained by
 
 ## Skills
 
-| Skill              | What it does                                                                                                                                                                                     |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **`energy-units`** | Correct conversion between energy and commodity units — including the volume↔mass conversions that depend on density rather than a fixed ratio. Crude, refined products, natural gas, LNG, coal. |
+| Skill                       | What it does                                                                                                                                                                                        |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`energy-units`**          | Correct conversion between energy and commodity units — including the volume↔mass conversions that depend on density rather than a fixed ratio. Crude, refined products, natural gas, LNG, coal.   |
+| **`oilpriceapi-energy-data`** | Live and historical energy prices, commodity catalog discovery, futures curves, spreads (with `benchmark_basis`), and Energy Supply Constraints (`/v1/constraints/*`) via OilPriceAPI MCP, REST, and SDKs. |
 
 ## Installing
 
@@ -15,6 +16,7 @@ Most LLM agents support skills. One agent-agnostic method is `npx skills`:
 
 ```bash
 npx skills add OilpriceAPI/agent-skills -s energy-units
+npx skills add OilpriceAPI/agent-skills -s oilpriceapi-energy-data
 ```
 
 For Claude Code, copy the skill directory into `~/.claude/skills/`.
@@ -45,8 +47,10 @@ curl https://api.oilpriceapi.com/v1/demo/prices
 ```
 
 Each record carries its own `unit`, `currency` and source timestamp — the three fields
-needed to convert correctly. The full catalogue is 463 series; the free tier is 200
-requests/month with no card required.
+needed to convert correctly. Discover available commodity codes keyless at
+`https://api.oilpriceapi.com/v1/demo/commodities`, or connect directly to the
+hosted Streamable HTTP MCP server at `https://mcp.oilpriceapi.com/mcp`. Current
+plan access and limits are published at <https://www.oilpriceapi.com/pricing>.
 
 - Docs: <https://docs.oilpriceapi.com>
 - OpenAPI: <https://api.oilpriceapi.com/.well-known/openapi.json>
