@@ -12,7 +12,7 @@ metadata:
   - author: OilPriceAPI
   - email: support@oilpriceapi.com
   - homepage: https://www.oilpriceapi.com
-  - last-updated: 2026-11-29
+  - last-updated: 2026-12-24
 ---
 
 # OilPriceAPI Energy Data & Supply Constraints
@@ -98,6 +98,47 @@ as a physical spot assessment.
   before adding query parameters.
 - `/v1/prices` `by_period[from]` and `by_period[to]` accept both epoch seconds
   and ISO 8601 dates/timestamps.
+
+## Cryptographic Verification (Ed25519 Signed Responses)
+
+Authenticated price responses include detached **Ed25519** cryptographic
+signatures so agents, audit trails, and fuel-surcharge workflows can verify
+payload integrity **100% offline** (no third-party trust required):
+
+- **Public JWKS:** `GET https://api.oilpriceapi.com/.well-known/jwks.json`
+  (cache for 1 hour; refresh once if an unknown `kid` appears during rotation).
+- **Signature headers on authenticated responses:**
+  - `X-OilPriceAPI-Key-Id` (matches JWK `kid`)
+  - `X-OilPriceAPI-Signature-Algorithm` (`Ed25519`)
+  - `X-OilPriceAPI-Signature-Timestamp` (Unix epoch seconds)
+  - `X-OilPriceAPI-Content-SHA256` (lowercase hex SHA-256 of the exact raw UTF-8 response body)
+  - `X-OilPriceAPI-Signature` (`v1=<base64url(64-byte Ed25519 signature)>`)
+- **Canonical message (UTF-8):** `${timestamp}.${content_sha256_hex}`
+- **Verification steps:**
+  1. Hash the exact raw UTF-8 response bytes with SHA-256 and confirm it equals
+     `X-OilPriceAPI-Content-SHA256`.
+  2. Resolve the Ed25519 public JWK matching `X-OilPriceAPI-Key-Id` from JWKS.
+  3. Verify the 64-byte `v1=` signature against `${timestamp}.${content_sha256_hex}`.
+- **Optional online cross-check:** `POST https://api.oilpriceapi.com/v1/verify`
+  or human-readable verification at <https://www.oilpriceapi.com/verify>.
+- Note: Keyless `/v1/demo/prices` responses are unsigned. Use an API key on
+  `/v1/prices/latest` to receive Ed25519 signed receipts.
+
+## Quota Efficiency & `$9` Credit-Pack Recovery (`402 Payment Required`)
+
+- **Avoid unnecessary quota burn:** Send `If-None-Match` with the prior `ETag`
+  header on polling loops — `304 Not Modified` responses reuse cached prices
+  without consuming request quota.
+- **Inspect proactive billing headers:** Check `X-OilPriceAPI-Billing-Status`
+  (e.g., `past_due`) and surface the billing portal link before requests stall.
+- **Handle `HTTP 402 Payment Required` gracefully:** When a key hits a quota or
+  feature boundary, OilPriceAPI returns structured JSON with machine-readable
+  recovery URLs:
+  - `credit_pack_checkout_url` — 1-click **`$9` Credit Pack** top-up for instant
+    metered capacity with no recurring subscription required.
+  - `checkout_url` / `upgrade_url` — plan upgrade URL for recurring workloads.
+- Always surface the returned `credit_pack_checkout_url` or `checkout_url` to
+  the operator verbatim instead of failing silently or retrying in a tight loop.
 
 ## Data-integrity & attribution rules
 

@@ -1,0 +1,43 @@
+name: Validate Skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate SKILL.md frontmatter and content hygiene
+        run: |
+          python3 - <<'EOF'
+          import glob, os, re, sys
+
+          skills = sorted(glob.glob("skills/*/SKILL.md"))
+          assert skills, "No skills/*/SKILL.md files found"
+
+          secret_re = re.compile(r"(?:sk_live_|sk_test_|ghp_|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)")
+
+          for path in skills:
+              text = open(path, "r", encoding="utf-8").read()
+              m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+              assert m, f"{path}: missing YAML frontmatter"
+              fm = m.group(1)
+              for key in ("name:", "description:", "license:"):
+                  assert key in fm, f"{path}: missing {key} in frontmatter"
+              expected_name = os.path.basename(os.path.dirname(path))
+              assert f"name: {expected_name}" in fm, f"{path}: frontmatter name must match folder {expected_name}"
+              assert not secret_re.search(text), f"{path}: potential secret detected"
+              print(f"OK: {path}")
+
+          for md in sorted(glob.glob("**/*.md", recursive=True)):
+              text = open(md, "r", encoding="utf-8").read()
+              assert not secret_re.search(text), f"{md}: potential secret detected"
+
+          print(f"Validated {len(skills)} skills cleanly.")
+          EOF

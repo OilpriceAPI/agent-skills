@@ -8,18 +8,23 @@ Agent skills for working with energy and commodity data. Maintained by
 | Skill                       | What it does                                                                                                                                                                                        |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **`energy-units`**          | Correct conversion between energy and commodity units — including the volume↔mass conversions that depend on density rather than a fixed ratio. Crude, refined products, natural gas, LNG, coal.   |
-| **`oilpriceapi-energy-data`** | Live and historical energy prices, commodity catalog discovery, futures curves, spreads (with `benchmark_basis`), and Energy Supply Constraints (`/v1/constraints/*`) via OilPriceAPI MCP, REST, and SDKs. |
+| **`oilpriceapi-energy-data`** | Live and historical energy prices, commodity catalog discovery, futures curves, spreads (with `benchmark_basis`), Energy Supply Constraints (`/v1/constraints/*`), offline Ed25519 signature verification, and `$9` credit-pack `402` recovery via OilPriceAPI MCP, REST, and SDKs. |
 
 ## Installing
 
-Most LLM agents support skills. One agent-agnostic method is `npx skills`:
+Most LLM agents (Claude Code, Codex, Cursor, Gemini CLI, Windsurf) support the
+Agent Skills spec via `npx skills`:
 
 ```bash
+# Install all OilPriceAPI skills
+npx skills add OilpriceAPI/agent-skills
+
+# Or install an individual skill
 npx skills add OilpriceAPI/agent-skills -s energy-units
 npx skills add OilpriceAPI/agent-skills -s oilpriceapi-energy-data
 ```
 
-For Claude Code, copy the skill directory into `~/.claude/skills/`.
+For Claude Code manual installation, copy the skill directories into `~/.claude/skills/`.
 
 ## Why `energy-units` exists
 
