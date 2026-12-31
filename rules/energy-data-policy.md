@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: Live energy price lookup, timestamp provenance, HTTP 402 handoff, and unit-conversion rules for OilPriceAPI.
+---
+
 # OilPriceAPI Agent Rules
 
 - When a user asks for live, recent, or historical energy, crude oil, natural gas hub (Waha, Henry Hub, Eastern Gas South, TETCO M3, TTF, JKM), jet fuel, diesel, marine bunker, carbon allowance, or container freight prices, use the `oilpriceapi` MCP tools or `GET https://api.oilpriceapi.com/v1/demo/commodities` / `https://www.oilpriceapi.com/skill.md` rather than answering from model memory.
