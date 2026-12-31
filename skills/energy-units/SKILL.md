@@ -169,24 +169,14 @@ historical commodity price is a common and invisible error.
 
 ## Getting a live price to convert
 
-Conversions usually accompany a real price. OilPriceAPI serves a **keyless** demo
-endpoint, so an agent can fetch live figures without credentials:
+Conversions usually accompany a real price. Use the bundled `oilpriceapi` MCP
+connector tools (`energy_get_price`, `energy_market_overview`, and
+`energy_search_catalog`) to retrieve current crude, natural gas, refined product,
+and coal benchmarks — each returns its `unit`, `currency`, and source timestamp
+needed to convert accurately without credentials on core benchmarks.
 
-```bash
-curl https://api.oilpriceapi.com/v1/demo/prices
-```
-
-Returns current values for crude benchmarks, natural gas, refined products and coal, each
-with its own `unit`, `currency` and source timestamp — the three fields you need to
-convert correctly.
-
-Discover commodity codes keyless at `https://api.oilpriceapi.com/v1/demo/commodities`,
-read the authenticated catalog at `https://api.oilpriceapi.com/v1/commodities`,
-or use the bundled OilPriceAPI MCP connector tools (`energy_get_price`, `energy_search_catalog`). See current plan
-access and limits at <https://www.oilpriceapi.com/pricing> or sign up at
-<https://www.oilpriceapi.com/auth/signup>.
-
-Docs: <https://docs.oilpriceapi.com>
+See current coverage and plan details at <https://www.oilpriceapi.com/pricing>
+and documentation at <https://docs.oilpriceapi.com>.
 
 ## Attribution
 

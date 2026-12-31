@@ -1,79 +1,49 @@
 # OilPriceAPI Agent Skills
 
-Agent skills for working with energy and commodity data. Maintained by
-[OilPriceAPI](https://www.oilpriceapi.com).
+Agent skills and hosted MCP configuration for working with energy and commodity
+market data. Maintained by [OilPriceAPI](https://www.oilpriceapi.com).
 
 ## Skills
 
-| Skill                       | What it does                                                                                                                                                                                        |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`energy-units`**          | Correct conversion between energy and commodity units — including the volume↔mass conversions that depend on density rather than a fixed ratio. Crude, refined products, natural gas, LNG, coal.   |
-| **`oilpriceapi-energy-data`** | Live and historical energy prices, commodity catalog discovery, futures curves, spreads (with `benchmark_basis`), Energy Supply Constraints (`/v1/constraints/*`), offline Ed25519 signature verification, and `$9` credit-pack `402` recovery via OilPriceAPI MCP, REST, and SDKs. |
+| Skill | What it does |
+| --- | --- |
+| **`energy-units`** | First-principles conversion between energy and commodity units — including density-dependent barrel↔tonne conversions, short ton vs. metric tonne coal adjustments, and EUR/MWh↔USD/MMBtu natural gas normalization. |
+| **`oilpriceapi-energy-data`** | Source-timestamped crude oil, regional natural gas hubs (Waha, Henry Hub, Eastern Gas South, TTF, JKM), refined products, marine bunker fuels, futures curves, drilling intelligence, and physical supply constraints via the bundled `oilpriceapi` MCP tools. |
 
-## Installing
+## Bundled MCP Connector
 
-### 1. Native Plugin (Skills + Zero-Install Hosted MCP)
+This plugin declares the hosted `oilpriceapi` Streamable HTTP MCP server directly
+in its manifest:
 
-- **Google Antigravity:** Install this plugin bundle from `https://github.com/OilpriceAPI/agent-skills` (loads `plugin.json`, the declared hosted `oilpriceapi` MCP connector, `rules/energy-data-policy.md`, and both skills)
-- **Claude:** Install via the Claude Plugin Directory (loads the declared hosted `oilpriceapi` MCP connector + `skills/`)
-- **Other agents:** Fetch the canonical skill sheet at `https://www.oilpriceapi.com/skill.md`
-
-### 2. Skills Only (`npx skills` — Claude Code, Codex, Cursor, Gemini CLI, Windsurf)
-
-```bash
-# Install all OilPriceAPI skills
-npx skills add OilpriceAPI/agent-skills
-
-# Or install an individual skill
-npx skills add OilpriceAPI/agent-skills -s energy-units
-npx skills add OilpriceAPI/agent-skills -s oilpriceapi-energy-data
-```
-
-For Claude Code manual installation, copy the skill directories into `~/.claude/skills/`.
+- **Keyless demo access:** Core crude, gas, and refined benchmarks plus full commodity catalog discovery work out of the box with no API key.
+- **OAuth 2.1 sign-in:** Account-gated datasets (historical series, futures curves, marine bunker fuels, drilling reports, supply intelligence, and alerts) connect through OilPriceAPI OAuth 2.1 when requested.
 
 ## Why `energy-units` exists
 
-Several of the most common energy conversions are **not fixed ratios**, and applying a
-single constant fails silently — the answer looks plausible and is wrong by 5–15%.
+Several common energy conversions are **not fixed ratios**, and applying a single
+constant fails silently by 5–15%:
 
 - **Barrels ↔ tonnes depends on density.** Across common crudes the factor ranges
-  6.83–7.61 bbl/t, an 11% spread. The widely-quoted "7.33" matches no major benchmark.
+  6.83–7.61 bbl/t, an 11% spread. The widely quoted "7.33" matches no major benchmark.
 - **US coal quotes short tons; seaborne coal quotes metric tonnes.** Comparing them
   directly overstates US prices by 10.2%.
-- **US gas is priced per MMBtu but volumed in Mcf**, and the two are routinely treated
-  as 1:1 — a 3.7% error before gas quality is considered.
+- **US gas is priced per MMBtu but volumed in Mcf**, and treating them as 1:1
+  introduces a 3.7% error before gas quality is considered.
 
-Every figure in the skill is computed from first principles rather than copied from a
-secondary source, and the skill instructs the agent to state its density assumption on
-any volume↔mass answer.
+Every figure in the skill is computed from first principles, and the skill instructs
+the agent to state its density assumption on any volume↔mass answer.
 
-## Live prices
+## Documentation & Links
 
-Conversions usually accompany a real price. OilPriceAPI serves a **keyless** demo
-endpoint, so an agent can fetch live values without credentials:
+- Hosted MCP guide: <https://www.oilpriceapi.com/mcp>
+- Documentation: <https://docs.oilpriceapi.com>
+- Pricing & plan coverage: <https://www.oilpriceapi.com/pricing>
+- Privacy policy: <https://www.oilpriceapi.com/privacy>
+- Support: <https://www.oilpriceapi.com/support>
 
-```bash
-curl https://api.oilpriceapi.com/v1/demo/prices
-```
-
-Each record carries its own `unit`, `currency` and source timestamp — the three fields
-needed to convert correctly. Discover available commodity codes keyless at
-`https://api.oilpriceapi.com/v1/demo/commodities`, or use the bundled `oilpriceapi`
-MCP connector tools declared in this plugin. Current
-plan access and limits are published at <https://www.oilpriceapi.com/pricing>.
-
-- Docs: <https://docs.oilpriceapi.com>
-- OpenAPI: <https://api.oilpriceapi.com/.well-known/openapi.json>
-- MCP server: [`oilpriceapi-mcp`](https://github.com/OilpriceAPI/mcp-server)
-
-## Licence
+## License
 
 Skill content is CC-BY-4.0. Conversion factors follow standard industry references
 (IEA, Energy Institute Statistical Review, EIA). API gravity values for named crudes
 are typical assay figures and vary by cargo — treat them as defaults to override when
 an assay is available.
-
-## Contributing
-
-Corrections to conversion factors are very welcome, especially with an assay or
-standards citation. Open an issue or a PR.
