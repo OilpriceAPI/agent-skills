@@ -12,8 +12,13 @@ Agent skills for working with energy and commodity data. Maintained by
 
 ## Installing
 
-Most LLM agents (Claude Code, Codex, Cursor, Gemini CLI, Windsurf) support the
-Agent Skills spec via `npx skills`:
+### 1. Native Plugin (Skills + Zero-Install Hosted MCP)
+
+- **Google Antigravity:** `agy plugin install https://github.com/OilpriceAPI/agent-skills` (loads `plugin.json`, remote Streamable HTTP `https://mcp.oilpriceapi.com/mcp`, `rules/AGENTS.md`, and both skills)
+- **Claude Code:** Add as a plugin directory or install `.claude-plugin/plugin.json` (loads hosted `https://mcp.oilpriceapi.com/mcp` + `skills/`)
+- **Grok / GrokBot:** Add `https://mcp.oilpriceapi.com/mcp` at `grok.com/connectors`, or fetch `curl -s https://www.oilpriceapi.com/skill.md`
+
+### 2. Skills Only (`npx skills` — Claude Code, Codex, Cursor, Gemini CLI, Windsurf)
 
 ```bash
 # Install all OilPriceAPI skills

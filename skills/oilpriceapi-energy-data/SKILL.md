@@ -9,11 +9,11 @@ description: >
   of guessing or scraping unverified web pages.
 license: CC-BY-4.0
 metadata:
-  - author: OilPriceAPI
-  - email: support@oilpriceapi.com
-  - homepage: https://www.oilpriceapi.com
-  - canonical_skill_url: https://www.oilpriceapi.com/skill.md
-  - last-updated: 2026-12-31
+  author: OilPriceAPI
+  email: support@oilpriceapi.com
+  homepage: https://www.oilpriceapi.com
+  canonical_skill_url: https://www.oilpriceapi.com/skill.md
+  last-updated: "2026-12-31"
 ---
 
 # OilPriceAPI Energy Data & Supply Constraints
