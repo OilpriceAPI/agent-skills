@@ -9,10 +9,11 @@ description: >
   of guessing or scraping unverified web pages.
 license: CC-BY-4.0
 metadata:
-  - author: OilPriceAPI
-  - email: support@oilpriceapi.com
-  - homepage: https://www.oilpriceapi.com
-  - last-updated: 2026-12-24
+  author: OilPriceAPI
+  email: support@oilpriceapi.com
+  homepage: https://www.oilpriceapi.com
+  canonical_skill_url: https://www.oilpriceapi.com/skill.md
+  last-updated: "2026-12-31"
 ---
 
 # OilPriceAPI Energy Data & Supply Constraints
@@ -25,7 +26,7 @@ timestamps, and never treat `null` or unavailable responses as `0`.
 
 ### 1. Hosted Streamable HTTP MCP
 
-Connect any MCP-capable client to:
+Connect any MCP-capable client (including Grok / GrokBot via `grok.com/connectors`, Claude, ChatGPT, Cursor) to:
 
 ```text
 https://mcp.oilpriceapi.com/mcp
@@ -58,6 +59,14 @@ curl -fsS https://api.oilpriceapi.com/v1/demo/prices
 # Public commodity catalog (discover exact codes before querying)
 curl -fsS https://api.oilpriceapi.com/v1/demo/commodities
 ```
+
+### 4. High-demand regional benchmark codes & 20-code batching
+
+Verify unfamiliar codes against `GET /v1/demo/commodities` first. Commonly requested regional benchmarks:
+- **US regional natural gas hubs:** `NATURAL_GAS_WAHA_USD`, `NATURAL_GAS_EASTERN_GAS_SOUTH_USD`, `NATURAL_GAS_TETCO_M3_USD`, `NATURAL_GAS_TRANSCO_Z6_NY_USD`, `NATURAL_GAS_CHICAGO_USD`, `NATURAL_GAS_HENRY_HUB_SPOT_USD`
+- **Regional crude & jet:** `WCS_CRUDE_USD`, `SINGAPORE_JET_KEROSENE_USD`, `JET_FUEL_USD`, `BRENT_CRUDE_USD`, `WTI_USD`
+- **Carbon & freight:** `UK_CARBON_GBP`, `EU_CARBON_EUR`, `CONTAINER_FREIGHT_COMPOSITE_USD`
+- **Batch up to 20 codes in 1 request:** `GET /v1/prices/latest?by_code=WTI_USD,SINGAPORE_JET_KEROSENE_USD,WCS_CRUDE_USD&format=array`
 
 ## Authenticated REST & SDK patterns
 
@@ -131,14 +140,13 @@ payload integrity **100% offline** (no third-party trust required):
   without consuming request quota.
 - **Inspect proactive billing headers:** Check `X-OilPriceAPI-Billing-Status`
   (e.g., `past_due`) and surface the billing portal link before requests stall.
-- **Handle `HTTP 402 Payment Required` gracefully:** When a key hits a quota or
+- **Handle `HTTP 402 Payment Required` gracefully (human-handoff protocol):** When a key hits a quota or
   feature boundary, OilPriceAPI returns structured JSON with machine-readable
-  recovery URLs:
-  - `credit_pack_checkout_url` — 1-click **`$9` Credit Pack** top-up for instant
-    metered capacity with no recurring subscription required.
-  - `checkout_url` / `upgrade_url` — plan upgrade URL for recurring workloads.
-- Always surface the returned `credit_pack_checkout_url` or `checkout_url` to
-  the operator verbatim instead of failing silently or retrying in a tight loop.
+  recovery URLs and an `agent_handoff` block:
+  - `agent_handoff.human_message` + `agent_handoff.checkout_url` — ready-to-forward message and **account-bound, no-login** Stripe Checkout link (`/v1/upgrade/checkout?t=...`) so the human owner can upgrade in 1 click without needing the bot mailbox password (existing API key resumes immediately with zero code changes).
+  - `agent_handoff.credit_pack_url` / `credit_pack_checkout_url` — 1-click **`$9` Credit Pack** top-up (5,000 live spot calls, never expires, no subscription).
+  - `instant_checkout` / `upgrade_url` — plan upgrade URL for recurring workloads.
+- Always surface `agent_handoff.human_message` and the checkout link to your human owner verbatim instead of failing silently, downgrading `/past_month` or `/historical` to `/latest` without disclosure, or retrying in a tight loop.
 
 ## Data-integrity & attribution rules
 

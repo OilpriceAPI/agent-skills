@@ -13,10 +13,10 @@ description: >
   carbon.
 license: CC-BY-4.0
 metadata:
-  - author: OilPriceAPI
-  - email: support@oilpriceapi.com
-  - homepage: https://www.oilpriceapi.com
-  - last-updated: 2026-08-05
+  author: OilPriceAPI
+  email: support@oilpriceapi.com
+  homepage: https://www.oilpriceapi.com
+  last-updated: "2026-08-05"
 ---
 
 # Energy and commodity unit conversion
