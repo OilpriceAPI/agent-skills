@@ -182,7 +182,7 @@ convert correctly.
 
 Discover commodity codes keyless at `https://api.oilpriceapi.com/v1/demo/commodities`,
 read the authenticated catalog at `https://api.oilpriceapi.com/v1/commodities`,
-or connect via hosted MCP at `https://mcp.oilpriceapi.com/mcp`. See current plan
+or use the bundled OilPriceAPI MCP connector tools (`energy_get_price`, `energy_search_catalog`). See current plan
 access and limits at <https://www.oilpriceapi.com/pricing> or sign up at
 <https://www.oilpriceapi.com/auth/signup>.
 

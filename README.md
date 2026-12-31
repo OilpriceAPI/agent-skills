@@ -14,9 +14,9 @@ Agent skills for working with energy and commodity data. Maintained by
 
 ### 1. Native Plugin (Skills + Zero-Install Hosted MCP)
 
-- **Google Antigravity:** `agy plugin install https://github.com/OilpriceAPI/agent-skills` (loads `plugin.json`, remote Streamable HTTP `https://mcp.oilpriceapi.com/mcp`, `rules/energy-data-policy.md`, and both skills)
-- **Claude Code:** Add as a plugin directory or install `.claude-plugin/plugin.json` (loads hosted `https://mcp.oilpriceapi.com/mcp` + `skills/`)
-- **Grok / GrokBot:** Add `https://mcp.oilpriceapi.com/mcp` at `grok.com/connectors`, or fetch `curl -s https://www.oilpriceapi.com/skill.md`
+- **Google Antigravity:** Install this plugin bundle from `https://github.com/OilpriceAPI/agent-skills` (loads `plugin.json`, the declared hosted `oilpriceapi` MCP connector, `rules/energy-data-policy.md`, and both skills)
+- **Claude:** Install via the Claude Plugin Directory (loads the declared hosted `oilpriceapi` MCP connector + `skills/`)
+- **Other agents:** Fetch the canonical skill sheet at `https://www.oilpriceapi.com/skill.md`
 
 ### 2. Skills Only (`npx skills` — Claude Code, Codex, Cursor, Gemini CLI, Windsurf)
 
@@ -58,8 +58,8 @@ curl https://api.oilpriceapi.com/v1/demo/prices
 
 Each record carries its own `unit`, `currency` and source timestamp — the three fields
 needed to convert correctly. Discover available commodity codes keyless at
-`https://api.oilpriceapi.com/v1/demo/commodities`, or connect directly to the
-hosted Streamable HTTP MCP server at `https://mcp.oilpriceapi.com/mcp`. Current
+`https://api.oilpriceapi.com/v1/demo/commodities`, or use the bundled `oilpriceapi`
+MCP connector tools declared in this plugin. Current
 plan access and limits are published at <https://www.oilpriceapi.com/pricing>.
 
 - Docs: <https://docs.oilpriceapi.com>

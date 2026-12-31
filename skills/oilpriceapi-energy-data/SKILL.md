@@ -24,33 +24,20 @@ timestamps, and never treat `null` or unavailable responses as `0`.
 
 ## Fastest path: zero-setup access (no API key needed)
 
-### 1. Hosted Streamable HTTP MCP
+### 1. Bundled OilPriceAPI MCP tools
 
-Connect any MCP-capable client (including Grok / GrokBot via `grok.com/connectors`, Claude, ChatGPT, Cursor) to:
-
-```text
-https://mcp.oilpriceapi.com/mcp
-```
+This plugin declares the hosted `oilpriceapi` MCP connector directly — use its tools without running any separate local MCP server or install step:
 
 - Keyless tools: `energy_get_price`, `energy_compare`, `energy_market_overview`
   (six major benchmarks: `BRENT_CRUDE_USD`, `WTI_USD`, `NATURAL_GAS_USD`,
   `DIESEL_USD`, `GASOLINE_USD`, `HEATING_OIL_USD`) and `energy_search_catalog`
   (discover codes across crude grades, regional gas hubs like Waha, refined
   products, coal, power, freight, and metals).
-- Authenticated tools (OAuth / connected account): `energy_get_latest`,
+- Authenticated tools (OAuth / connected OilPriceAPI account): `energy_get_latest`,
   `energy_history`, `energy_futures_curve`, `energy_marine_fuels`,
   `energy_drilling`.
 
-### 2. Local stdio MCP (full read-only surface)
-
-```bash
-npx -y oilpriceapi-mcp --scope read
-```
-
-Set `OILPRICEAPI_KEY` for authenticated datasets; omit it for keyless demo
-benchmarks, product facts, and service status.
-
-### 3. Keyless REST demo endpoints
+### 2. Keyless REST demo endpoints
 
 ```bash
 # Latest demo benchmark prices
@@ -60,7 +47,7 @@ curl -fsS https://api.oilpriceapi.com/v1/demo/prices
 curl -fsS https://api.oilpriceapi.com/v1/demo/commodities
 ```
 
-### 4. High-demand regional benchmark codes & 20-code batching
+### 3. High-demand regional benchmark codes & 20-code batching
 
 Verify unfamiliar codes against `GET /v1/demo/commodities` first. Commonly requested regional benchmarks:
 - **US regional natural gas hubs:** `NATURAL_GAS_WAHA_USD`, `NATURAL_GAS_EASTERN_GAS_SOUTH_USD`, `NATURAL_GAS_TETCO_M3_USD`, `NATURAL_GAS_TRANSCO_Z6_NY_USD`, `NATURAL_GAS_CHICAGO_USD`, `NATURAL_GAS_HENRY_HUB_SPOT_USD`

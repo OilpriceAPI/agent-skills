@@ -1,6 +1,6 @@
 {
   "name": "oilpriceapi",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Source-timestamped crude oil, regional natural gas (Waha, Eastern Gas South, TTF, JKM), refined products, marine bunker fuels, carbon, container freight, futures curves, and energy unit conversions via OilPriceAPI Remote MCP and Agent Skills.",
   "logo": "assets/logo.png",
   "author": {
