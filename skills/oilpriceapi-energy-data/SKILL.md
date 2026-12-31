@@ -80,5 +80,5 @@ spot assessment.
    substitute `0`.
 3. **Pair with `energy-units`** when converting barrels↔tonnes (density
    dependent), short tons↔metric tonnes (10.2% difference), or EUR/MWh↔USD/MMBtu.
-4. **Attribute clearly.** Cite OilPriceAPI (<https://www.oilpriceapi.com>) and any
+4. **Attribute clearly.** Cite [OilPriceAPI](https://www.oilpriceapi.com) and any
    source agency reported in the tool response.

@@ -35,11 +35,11 @@ the agent to state its density assumption on any volume↔mass answer.
 
 ## Documentation & Links
 
-- Hosted MCP guide: <https://www.oilpriceapi.com/mcp>
-- Documentation: <https://docs.oilpriceapi.com>
-- Pricing & plan coverage: <https://www.oilpriceapi.com/pricing>
-- Privacy policy: <https://www.oilpriceapi.com/privacy>
-- Support: <https://www.oilpriceapi.com/support>
+- [Hosted MCP guide](https://www.oilpriceapi.com/mcp)
+- [Documentation](https://docs.oilpriceapi.com)
+- [Pricing and plan coverage](https://www.oilpriceapi.com/pricing)
+- [Privacy policy](https://www.oilpriceapi.com/privacy)
+- [Support](https://www.oilpriceapi.com/support)
 
 ## License
 

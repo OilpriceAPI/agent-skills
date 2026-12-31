@@ -175,8 +175,8 @@ connector tools (`energy_get_price`, `energy_market_overview`, and
 and coal benchmarks — each returns its `unit`, `currency`, and source timestamp
 needed to convert accurately without credentials on core benchmarks.
 
-See current coverage and plan details at <https://www.oilpriceapi.com/pricing>
-and documentation at <https://docs.oilpriceapi.com>.
+See current coverage on [OilPriceAPI Pricing](https://www.oilpriceapi.com/pricing)
+and reference guides in [OilPriceAPI Docs](https://docs.oilpriceapi.com).
 
 ## Attribution
 
